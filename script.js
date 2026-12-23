@@ -50,6 +50,16 @@ function draw(){
   $("list").replaceChildren(...books.map(b=>card(b,true)));
   $("state").textContent=found.length?"":books.length?"Bunday kitob topilmadi.":"Hozircha kitob qo‘shilmagan.";
 }
+const reset=el("button","Asliga qaytarish");
+reset.type="button";reset.style.marginBottom="22px";
+reset.onclick=async()=>{
+  if(!authed||!db)return;
+  if(reset.textContent==="Asliga qaytarish"){reset.textContent="Tasdiqlash uchun yana bosing";return}
+  try{await db.doc("site/config").set({...DEF});dirty=false;apply();say("Rang, yozuv, havola va logo asliga qaytdi.")}
+  catch(e){say("Qaytarilmadi. Brauzer xotirasini tekshiring.")}
+  reset.textContent="Asliga qaytarish";
+};
+$("msg").after(reset);
 $("q").oninput=draw;
 $("export").onclick=()=>{
   if(!db)return;
