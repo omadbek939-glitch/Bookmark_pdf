@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bookmark_library</title>
+<meta name="claude:search" content="Bookmark_library is an Uzbek online library page with a dark blue and black 3D look. Visitors turn a 3D book, search books and open the Telegram, admin and Instagram links. A login-gated admin panel edits texts, links, colors, logo and books.">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,700&family=Manrope:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<section id="home">
+  <div>
+    <div class="stage" id="stage">
+      <div class="vol" id="vol">
+        <div class="rear"></div><div class="spine"></div><div class="edge"></div><div class="top"></div>
+        <div class="front">
+          <svg id="mark" viewBox="0 0 100 100" role="img" aria-label="Logotip"><rect width="100" height="100" rx="22" fill="#000" stroke="#4d74ff" stroke-width="2"/><path d="M14 30Q32 22 50 34Q68 22 86 30V76Q68 68 50 80Q32 68 14 76ZM50 34V80" fill="#14296e" stroke="#eef1ff" stroke-width="3" stroke-linejoin="round"/><path d="M60 14H74V56L67 49L60 56Z" fill="#4d74ff"/></svg>
+          <img id="pic" alt="Logotip" hidden>
+        </div>
+      </div>
+    </div>
+    <h1 data-k="name"></h1>
+    <p data-k="tag"></p>
+  </div>
+  <nav class="links">
+    <a class="btn main" href="#kutubxona" data-k="enter"></a>
+    <a class="btn" data-k="tgT" data-h="tg" target="_blank" rel="noopener"></a>
+    <a class="btn" data-k="admT" data-h="adm" target="_blank" rel="noopener"></a>
+    <a class="btn" data-k="igT" data-h="ig" target="_blank" rel="noopener"></a>
+  </nav>
+</section>
+
+<section id="kutubxona" hidden>
+  <a class="back" href="#home">Bosh sahifa</a><a class="back" href="#admin">Admin panel</a>
+  <h2 data-k="lib"></h2>
+  <p><input id="q" type="search" placeholder="Kitob yoki muallif nomi" aria-label="Qidirish"></p>
+  <p id="state" role="status">Kitoblar yuklanmoqda…</p>
+  <div id="shelf" class="shelf"></div>
+</section>
+
+<section id="admin" hidden>
+  <a class="back" href="#home">Bosh sahifa</a><a class="back" href="#kutubxona">Kutubxona</a>
+  <h2>Admin panel</h2>
+  <form id="login">
+    <input id="em" type="email" required placeholder="Login (email)" aria-label="Login" autocomplete="username">
+    <input id="pw" type="password" required placeholder="Kod" aria-label="Kod" autocomplete="current-password">
+    <button class="main">Kirish</button>
+    <p id="lmsg" role="status"></p>
+  </form>
+  <div id="panel" hidden>
+    <p id="msg" role="status" style="position:sticky;top:env(safe-area-inset-top,0px);background:#000c;z-index:2"></p>
+    <h3>Kitoblar</h3>
+    <form id="form">
+      <input id="t" required maxlength="120" placeholder="Kitob nomi" aria-label="Kitob nomi">
+      <input id="a" maxlength="80" placeholder="Muallif" aria-label="Muallif">
+      <input id="u" type="url" required placeholder="https://t.me/bookmark_pdf/…" aria-label="Kitob havolasi">
+      <button class="main">Kitobni saqlash</button>
+    </form>
+    <div id="list" class="shelf"></div>
+    <h3>Sayt sozlamalari</h3>
+    <form id="set">
+      <div id="fields" style="display:grid;gap:14px"></div>
+      <label>Yangi logo (rasm)<input id="file" type="file" accept="image/*"></label>
+      <button type="button" id="nologo">Asl logoni qaytarish</button>
+      <button class="main">Sozlamalarni saqlash</button>
+    </form>
+    <button type="button" id="export">data.json yuklab olish</button>
+    <p></p>
+    <button id="out">Chiqish</button>
+  </div>
+</section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
